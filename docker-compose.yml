@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  api:
+    build: ./api
+    ports:
+      - "5001:5001"
+    networks:
+      - app-network
+  webapp:
+    build: ./webapp
+    ports:
+      - "5000:5000"
+    depends_on:
+      - api
+    networks:
+      - app-network
+networks:
+  app-network:
